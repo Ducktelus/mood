@@ -42,21 +42,23 @@
   .c { width:20px; height:20px; padding:0; border:0; border-radius:4px; background:var(--raise); }
   .c:active { transform:scale(.85); }
   .c.sel { box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
-  [data-l="0"] { background:#5b616c; }
-  /* leicht = hell, stark = dunkel bzw. gesättigt */
-  [data-l="1"] { background:#bbf7d0; } [data-l="2"] { background:#86efac; } [data-l="3"] { background:#4ade80; } [data-l="4"] { background:#22c55e; } [data-l="5"] { background:#15803d; }
-  [data-l="-1"] { background:#fecaca; } [data-l="-2"] { background:#fca5a5; } [data-l="-3"] { background:#f87171; } [data-l="-4"] { background:#dc2626; } [data-l="-5"] { background:#991b1b; }
+  /* leicht = hell, stark = dunkel bzw. gesättigt. Als Variablen, damit Animationen von der alten Farbe aus starten können. */
+  :root { --l0:#5b616c; --l1:#bbf7d0; --l2:#86efac; --l3:#4ade80; --l4:#22c55e; --l5:#15803d;
+    --ln1:#fecaca; --ln2:#fca5a5; --ln3:#f87171; --ln4:#dc2626; --ln5:#991b1b; }
+  [data-l="0"] { background:var(--l0); }
+  [data-l="1"] { background:var(--l1); } [data-l="2"] { background:var(--l2); } [data-l="3"] { background:var(--l3); } [data-l="4"] { background:var(--l4); } [data-l="5"] { background:var(--l5); }
+  [data-l="-1"] { background:var(--ln1); } [data-l="-2"] { background:var(--ln2); } [data-l="-3"] { background:var(--ln3); } [data-l="-4"] { background:var(--ln4); } [data-l="-5"] { background:var(--ln5); }
 
   .dh { display:flex; align-items:center; justify-content:space-between; margin:22px 0 10px; }
   .dh h2 { margin:0; font-size:18px; }
   .adj { display:flex; align-items:center; gap:2px; }
-  .adj .icon, .minus { font-size:24px; font-weight:600; color:var(--text); background:var(--card); line-height:1; }
+  .adj .icon, .minus { color:var(--text); background:var(--card); }
   .adj .sum { min-width:48px; text-align:center; }
   .sum:not([data-l]) { color:var(--dim); }
   .manual { margin:-6px 0 10px; color:var(--dim); font-size:14px; text-align:right; }
   .ev .box { font-size:13px; font-weight:700; }
   .minus { flex:none; min-height:56px; min-width:52px; }
-  .sum { padding:3px 10px; border-radius:8px; font-weight:700; font-variant-numeric:tabular-nums; color:#0b0d10; }
+  .sum { overflow:hidden; padding:3px 10px; border-radius:8px; font-weight:700; font-variant-numeric:tabular-nums; color:#0b0d10; }
   .sum[data-l="0"], .sum[data-l="5"], .sum[data-l="-4"], .sum[data-l="-5"] { color:var(--text); }
 
   ul.list { list-style:none; margin:0; padding:0; }
@@ -98,9 +100,10 @@
 
   /* Menü von unten */
   dialog.sheet { inset:auto 0 0 0; margin:0; width:100%; max-width:none; max-height:85vh; padding:0; border:0; border-radius:20px 20px 0 0; background:var(--card); color:var(--text);
-    padding-bottom:env(safe-area-inset-bottom); animation:sheet-in .42s var(--out); }
-  dialog.sheet::backdrop { background:rgba(0,0,0,.55); }
-  dialog.sheet.out { animation:sheet-out .26s var(--in) forwards; }
+    padding-bottom:env(safe-area-inset-bottom); animation:sheet-in .55s var(--out); }
+  dialog.sheet::backdrop { background:rgba(0,0,0,.55); animation:fade-in .45s ease-out; }
+  dialog.sheet.out { animation:sheet-out .3s var(--in) forwards; }
+  dialog.sheet.out::backdrop { animation:fade-out .3s forwards; }
   .sheet .in { padding:6px 20px 20px; }
   .sheet .handle { width:36px; height:4px; border-radius:2px; background:var(--line); margin:4px auto 14px; }
   .sheet h3 { margin:0 0 12px; font-size:19px; outline:none; }
@@ -108,7 +111,64 @@
   .sheet-hint { color:var(--dim); font-size:14px; margin:10px 0 0; }
   @keyframes sheet-in { from { transform:translateY(100%); } }
   @keyframes sheet-out { to { transform:translateY(100%); } }
-  @media (prefers-reduced-motion: reduce) { dialog.sheet, dialog.sheet.out { animation:none; } button:active, .c:active { transform:none; } }
+
+  /* Bewegung: bewusst ruhig. Alles startet aus dem sichtbaren Endzustand, fällt ein Skript aus, bleibt nichts versteckt. */
+  @keyframes fade-in { from { opacity:0; } }
+  @keyframes fade-out { to { opacity:0; } }
+  @keyframes cell-in { from { opacity:0; transform:scale(.3); } }
+  @keyframes recolor { 0% { background:var(--from); transform:scale(1); } 35% { transform:scale(1.32); } 100% { transform:scale(1); } }
+  @keyframes recolor-flat { from { background:var(--from); } }
+  @keyframes ring { from { box-shadow:0 0 0 2px var(--bg), 0 0 0 9px transparent; } }
+  @keyframes roll-up { from { transform:translateY(.9em); opacity:0; } }
+  @keyframes roll-down { from { transform:translateY(-.9em); opacity:0; } }
+  @keyframes pop { 0% { transform:scale(.55); } 55% { transform:scale(1.14); } 100% { transform:scale(1); } }
+  @keyframes dip { from { transform:scale(.78); } }
+  @keyframes draw { from { stroke-dashoffset:21; } }
+  @keyframes grow-in { from { opacity:0; transform:scale(.6); } }
+  @keyframes from-right { from { opacity:0; transform:translateX(22px); } }
+  @keyframes from-left { from { opacity:0; transform:translateX(-22px); } }
+  @keyframes from-below { from { opacity:0; transform:translateY(8px); } }
+  @keyframes dim-in { from { opacity:.35; } }
+  @keyframes flash { from { background:color-mix(in srgb, var(--acc) 24%, var(--card)); } }
+  @keyframes out-left { to { transform:translateX(-14%); opacity:0; } }
+  @keyframes in-right { from { transform:translateX(30%); opacity:0; } }
+  @keyframes out-right { to { transform:translateX(30%); opacity:0; } }
+  @keyframes in-left { from { transform:translateX(-14%); opacity:0; } }
+
+  .c.in { animation:cell-in .75s var(--out) backwards; animation-delay:var(--d); }
+  .c.chg { animation:recolor .95s var(--out); }
+  .c.sel.ring { animation:ring .6s var(--out); }
+  .sum { transition:background-color .6s; }
+  .sum.chg { animation:recolor-flat .9s ease-out; }
+  .sum i, .box i { display:inline-block; font-style:normal; }
+  .roll-up { animation:roll-up .6s var(--out); }
+  .roll-down { animation:roll-down .6s var(--out); }
+  .box.pop { animation:pop .6s var(--out); }
+  .box.pop svg path { stroke-dasharray:21; animation:draw .55s var(--out) .12s backwards; }
+  .box.dip { animation:dip .5s var(--out); }
+  .minus.in { animation:grow-in .5s var(--out); }
+  .dh h2.swap-fwd { animation:from-right .55s var(--out); }
+  .dh h2.swap-back { animation:from-left .55s var(--out); }
+  #evs.swap { animation:dim-in .55s ease-out; }
+  .manual { animation:fade-in .5s ease-out; }
+  .who.swap { animation:from-below .6s var(--out); }
+  li.flash { animation:flash 1.6s ease-out; }
+
+  ::view-transition-old(root) { animation:.32s var(--in) both out-left; }
+  ::view-transition-new(root) { animation:.6s var(--out) both in-right; }
+  html[data-dir=back]::view-transition-old(root) { animation-name:out-right; }
+  html[data-dir=back]::view-transition-new(root) { animation-name:in-left; }
+
+  /* Weniger Bewegung: nichts fliegt oder springt, Farbwechsel und Einblenden bleiben als Rückmeldung. */
+  @media (prefers-reduced-motion: reduce) {
+    button:active, .c:active { transform:none; }
+    dialog.sheet { animation:fade-in .3s ease-out; }
+    dialog.sheet.out { animation:fade-out .2s forwards; }
+    .c.in { animation:fade-in .5s ease-out backwards; animation-delay:0s; }
+    .c.chg { animation:recolor-flat .8s ease-out; }
+    .box.pop, .box.dip, .minus.in, .roll-up, .roll-down, .dh h2.swap-fwd, .dh h2.swap-back, .who.swap { animation:fade-in .4s ease-out; }
+    .box.pop svg path { animation:none; }
+  }
 </style>
 </head>
 <body>
