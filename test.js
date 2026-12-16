@@ -1,6 +1,6 @@
 // node test.js – prüft die Rechenlogik. Keine Ausgabe = alles ok.
 const assert = require('assert');
-const { dateKey, score, level, gridDays, clean, seed } = require('./logic.js');
+const { dateKey, score, level, gridDays, clean, seed, add, drop, nudge } = require('./logic.js');
 
 assert.strictEqual(level(null), null);
 assert.strictEqual(level(0), 0);
@@ -32,3 +32,24 @@ const c = clean({ people: [{ name: 'X', days: { '2026-01-01': ['e1', 'nix'], kap
 assert.strictEqual(c.events[0].weight, 3);
 assert.deepStrictEqual(c.people[0].days, { '2026-01-01': ['e1'] });
 assert.ok(c.cur);
+
+// Mehrfach: ein Ereignis darf öfter am Tag zählen, Import behält das.
+const m = clean({ people: [{ name: 'X', days: { '2026-01-01': ['e1', 'e1', '+'] } }], events: [{ id: 'e1', name: 'E', weight: -1 }] });
+assert.deepStrictEqual(m.people[0].days['2026-01-01'], ['e1', 'e1', '+']);
+assert.strictEqual(score(m.people[0], '2026-01-01', m.events), -1);
+
+// add / drop: eins dazu, eins weg; leerer Tag verschwindet.
+const q = { days: {} }, k = '2026-02-02';
+add(q, k, 'a'); add(q, k, 'a');
+assert.deepStrictEqual(q.days[k], ['a', 'a']);
+drop(q, k, 'a'); drop(q, k, 'a');
+assert.strictEqual(k in q.days, false);
+
+// nudge: allgemeines ±1. Minus nach Plus hebt sich auf, statt beides zu speichern.
+nudge(q, k, 1); nudge(q, k, 1);
+assert.strictEqual(score(q, k, events), 2);
+nudge(q, k, -1);
+assert.deepStrictEqual(q.days[k], ['+']);
+nudge(q, k, -1); nudge(q, k, -1);
+assert.deepStrictEqual(q.days[k], ['-']);
+assert.strictEqual(score(q, k, events), -1);

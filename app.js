@@ -50,7 +50,8 @@ function grid(p) {
 
 function homePage() {
   const p = person(), ids = p.days[sel] || [], s = score(p, sel, db.events);
-  const scroll = app.querySelector('#grid')?.scrollLeft;
+  const count = id => ids.filter(x => x === id).length, manual = count('+') - count('-');
+  const old = app.querySelector('#grid'), fromRight = old ? old.scrollWidth - old.scrollLeft - old.clientWidth : 0;
   app.innerHTML = `
     <header><button class="who" id="who">${esc(p.name)}${I.down}</button>
       <a class="icon" href="#/ereignisse" aria-label="Ereignisse bearbeiten">${I.list}</a>
@@ -62,21 +63,27 @@ function homePage() {
     </header>
     <main>
       ${grid(p)}
-      <div class="dh"><h2>${dayLabel(sel)}</h2>${s === null ? '' : `<span class="sum" data-l="${level(s)}">${signed(s)}</span>`}</div>
-      ${db.events.length ? `<ul class="list" id="evs">${db.events.map(e => `
-        <li><button class="ev" data-id="${e.id}" aria-pressed="${ids.includes(e.id)}"><span class="box">${I.check}</span>
-          <span class="name">${esc(e.name)}</span><span class="w ${e.weight > 0 ? 'up' : 'down'}">${signed(e.weight)}</span></button></li>`).join('')}
-      </ul>` : '<p class="empty">Noch keine Ereignisse. <a href="#/ereignisse">Ereignisse anlegen</a></p>'}
+      <div class="dh"><h2>${dayLabel(sel)}</h2>
+        <div class="adj"><button class="icon" data-n="-1" aria-label="Tag allgemein −1">−</button>
+          <span class="sum" ${s === null ? '' : `data-l="${level(s)}"`}>${s === null ? '–' : signed(s)}</span>
+          <button class="icon" data-n="1" aria-label="Tag allgemein +1">+</button></div></div>
+      ${manual ? `<p class="manual">davon allgemein ${signed(manual)}</p>` : ''}
+      ${db.events.length ? `<ul class="list" id="evs">${db.events.map(e => {
+        const n = count(e.id);
+        return `<li><button class="ev" data-id="${e.id}" aria-pressed="${n > 0}" aria-label="${esc(e.name)}${n ? `, ${n}-mal` : ''}">
+          <span class="box">${n > 1 ? `${n}×` : I.check}</span>
+          <span class="name">${esc(e.name)}</span><span class="w ${e.weight > 0 ? 'up' : 'down'}">${signed(e.weight)}</span></button>
+          ${n ? `<button class="icon minus" data-drop="${e.id}" aria-label="${esc(e.name)} einmal weniger">−</button>` : ''}</li>`;
+      }).join('')}
+      </ul><p class="hint">Antippen zählt einmal mehr · − nimmt eins weg</p>` : '<p class="empty">Noch keine Ereignisse. <a href="#/ereignisse">Ereignisse anlegen</a></p>'}
     </main>`;
   const g = app.querySelector('#grid');
-  g.scrollLeft = scroll ?? g.scrollWidth; // neueste Woche rechts sichtbar
+  g.scrollLeft = g.scrollWidth - g.clientWidth - fromRight; // Abstand zum rechten Rand (neueste Woche) bleibt
   g.onclick = e => { const c = e.target.closest('[data-k]'); if (c) { sel = c.dataset.k; homePage(); } };
-  app.querySelectorAll('.ev').forEach(b => b.onclick = () => {
-    const id = b.dataset.id, cur = p.days[sel] || [];
-    const next = cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id];
-    if (next.length) p.days[sel] = next; else delete p.days[sel];
-    save(); homePage();
-  });
+  const redo = () => { save(); homePage(); };
+  app.querySelectorAll('.ev').forEach(b => b.onclick = () => { add(p, sel, b.dataset.id); redo(); });
+  app.querySelectorAll('[data-drop]').forEach(b => b.onclick = () => { drop(p, sel, b.dataset.drop); redo(); });
+  app.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { nudge(p, sel, +b.dataset.n); redo(); });
   app.querySelector('#who').onclick = peopleSheet;
   backup();
 }

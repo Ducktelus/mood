@@ -48,6 +48,13 @@
 
   .dh { display:flex; align-items:center; justify-content:space-between; margin:22px 0 10px; }
   .dh h2 { margin:0; font-size:18px; }
+  .adj { display:flex; align-items:center; gap:2px; }
+  .adj .icon, .minus { font-size:24px; font-weight:600; color:var(--text); background:var(--card); line-height:1; }
+  .adj .sum { min-width:48px; text-align:center; }
+  .sum:not([data-l]) { color:var(--dim); }
+  .manual { margin:-6px 0 10px; color:var(--dim); font-size:14px; text-align:right; }
+  .ev .box { font-size:13px; font-weight:700; }
+  .minus { flex:none; min-height:56px; min-width:52px; }
   .sum { padding:3px 10px; border-radius:8px; font-weight:700; font-variant-numeric:tabular-nums; color:#0b0d10; }
   .sum[data-l="0"], .sum[data-l="1"], .sum[data-l="-1"] { color:var(--text); }
 
