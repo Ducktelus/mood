@@ -43,8 +43,9 @@
   .c:active { transform:scale(.85); }
   .c.sel { box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
   [data-l="0"] { background:#5b616c; }
-  [data-l="1"] { background:#1f6b3e; } [data-l="2"] { background:#2ea35a; } [data-l="3"] { background:#4ade80; }
-  [data-l="-1"] { background:#7a2e2e; } [data-l="-2"] { background:#c04545; } [data-l="-3"] { background:#f87171; }
+  /* leicht = hell, stark = dunkel bzw. gesättigt */
+  [data-l="1"] { background:#bbf7d0; } [data-l="2"] { background:#86efac; } [data-l="3"] { background:#4ade80; } [data-l="4"] { background:#22c55e; } [data-l="5"] { background:#15803d; }
+  [data-l="-1"] { background:#fecaca; } [data-l="-2"] { background:#fca5a5; } [data-l="-3"] { background:#f87171; } [data-l="-4"] { background:#dc2626; } [data-l="-5"] { background:#991b1b; }
 
   .dh { display:flex; align-items:center; justify-content:space-between; margin:22px 0 10px; }
   .dh h2 { margin:0; font-size:18px; }
@@ -56,7 +57,7 @@
   .ev .box { font-size:13px; font-weight:700; }
   .minus { flex:none; min-height:56px; min-width:52px; }
   .sum { padding:3px 10px; border-radius:8px; font-weight:700; font-variant-numeric:tabular-nums; color:#0b0d10; }
-  .sum[data-l="0"], .sum[data-l="1"], .sum[data-l="-1"] { color:var(--text); }
+  .sum[data-l="0"], .sum[data-l="5"], .sum[data-l="-4"], .sum[data-l="-5"] { color:var(--text); }
 
   ul.list { list-style:none; margin:0; padding:0; }
   ul.list li { display:flex; align-items:center; gap:10px; margin-bottom:8px; transition:transform .2s var(--out); }

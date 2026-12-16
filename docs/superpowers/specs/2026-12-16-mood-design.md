@@ -26,7 +26,7 @@ Stimmung mehrerer Personen über die Zeit sehen, wie die GitHub-Beitragsanzeige:
 ## Claudes Entscheidungen (zum Prüfen)
 - Name „Mood“, Ordner `Apps/mood`, eigenes Repo, gleicher dunkler Stil wie Gym.
 - Raster: Wochen als Spalten (Mo–So als Zeilen), neueste rechts, ältere per Wischen nach links.
-- Farbstufen: Wert auf ±6 begrenzt, je Seite 3 Stufen.
+- Farbstufen (geändert auf Lucas Wunsch): je Seite 5 Stufen, ein Punkt = eine Stufe, ab ±5 die stärkste; leicht = hell, stark = dunkelrot bzw. gesättigtes Grün.
 - Gewicht eines Ereignisses ändern wirkt auch rückwirkend (Tage speichern nur, welche Ereignisse zutrafen).
 - Ereignis löschen: mit Rückfrage, verschwindet auch aus vergangenen Tagen.
 - Startdaten: eine Person „Ich“ und ein paar Beispiel-Ereignisse (Gut geschlafen +2, Schlecht geschlafen −2, Sport +1, Zeit draußen +1, Stress −1, Streit −2), alles änderbar.

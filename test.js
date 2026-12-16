@@ -4,10 +4,10 @@ const { dateKey, score, level, gridDays, clean, seed, add, drop, nudge } = requi
 
 assert.strictEqual(level(null), null);
 assert.strictEqual(level(0), 0);
-assert.strictEqual(level(2), 1);
-assert.strictEqual(level(-3), -2);
-assert.strictEqual(level(9), 3);
-assert.strictEqual(level(-5), -3);
+assert.strictEqual(level(2), 2);
+assert.strictEqual(level(-3), -3);
+assert.strictEqual(level(9), 5);
+assert.strictEqual(level(-5), -5);
 
 const events = [{ id: 'a', name: 'A', weight: 2 }, { id: 'b', name: 'B', weight: -2 }];
 const p = { days: { '2026-12-16': ['a', 'b', 'weg'], '2026-12-15': ['a'] } };
