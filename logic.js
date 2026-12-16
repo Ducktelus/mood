@@ -16,8 +16,8 @@ function score(person, key, events) {
   return ids.reduce((s, id) => s + (NUDGE[id] ?? events.find(e => e.id === id)?.weight ?? 0), 0);
 }
 
-// Farbstufe −5 … 5: ein Punkt = eine Stufe, ab ±5 die stärkste.
-const level = s => s === null ? null : Math.sign(s) * Math.min(5, Math.abs(s));
+// Farbstufe −5 … 5: je 5 Punkte eine Stufe (1–5 → 1, 6–10 → 2 …), ab ±21 die stärkste.
+const level = s => s === null ? null : Math.sign(s) * Math.min(5, Math.ceil(Math.abs(s) / 5));
 
 // Alle Tage von Montag vor (weeks − 1) Wochen bis heute. Per Kalenderrechnung, nicht per Millisekunden,
 // sonst verrutscht beim Sommerzeitwechsel ein Tag.
